@@ -4,11 +4,45 @@
 
 - 私有工程：[`LaEirt/pk`](https://github.com/LaEirt/pk)（需协作权限）
 - 本页同步自私有仓根目录 `README.md` →「更新动态」
-- 同步日：2026-11-05
+- 同步日：2026-11-12
 
 ---
 
 ## 更新动态
+
+### 2026-11-12
+
+- 直播填报：新增抽屉「直播账号」按平台从 ODS `BETWEEN` 场次起止拉取（未来场次回退近窗；`GET /account_options/`），不再只读填报表历史。
+
+### 2026-11-11
+
+- 直播填报：有场次编辑权的普通用户可「新增直播记录」；「可填名单」仍仅管理员。
+- 直播填报：月历可切换「仅手动填报 / 全部时段」（默认仅手动）；主表「估算订单」须先填完人员；商品匹配支持订单号带入与「名称 - 平台 - 店铺」。
+- 直播填报：管理工具改为月历 + 抽屉新增；可选多商品绑定；填写后可只读预览本场涵盖订单。
+- 归因：`web.直播场次商品` + `日报.直播订单汇总` 商品闸门（ID→名称→仅时间）与稳定决胜；DDL `sql/ddl/live_stream/`。
+- 拉数 staging 统一 `temp` + 热点 `executemany`→`merge_via_copy`（W0–W3）；W4 银行/`临时查询` 杂物见 `ods_temp_schema_migration_plan`。
+- 拉数规范：大批量 **MUST** `COPY`→`temp`→库内 UPSERT；ODS 整包 raw 主债清空（`list_raw`/`detail_raw`）。
+- 抖店订单补 `用户昵称`；ADS 全域订单抖音支写入 `用户ID`/`用户昵称`；禁止局部 raw（§2.2.1）。
+
+### 2026-11-10
+
+- 快手售后工单根绝空类型：推送写入 `handlingWay`→`aftersale_type` 并归一 status；扫描用 `COALESCE(更新时间,创建时间)`；空类型可 ODS 回填重算动作。
+- 售后列表商品图补齐：抖店宽表加 `商品图片`（List 同步 + 缺图开平补）；小红书订单一跳 `skuImage`；视频号/快手/小鹅通从 ODS 回填工单快照。
+- 视频号售后可在工作台发起「协商售后」（对接 `merchantupdateaftersale`；需凭证原因引导去小店）；列表表增加商品名/缩略图。
+- 售后详情：glass 决策壳 + sticky 操作条；「买家上下文」仅展示是否收货/货物状态（T18 仍禁昵称手机）；各平台 ODS 实数装配。
+- 工作台「售后处理」落地详情页：列表进 `/aftersale/{id}`，展示商品/原单/物流与本台操作记录；抖店未发货同意走 type 401，并接拒绝原因列表。
+- 视频号售后拉数补 update 近窗与 `deadline`/协商落库；小红书售后详情整包写入 `detail_raw`，并扩展售后推送 tag 触发补拉。
+- 工作台「售后处理」从「数据查找」挪到「商品管理」。
+
+### 2026-11-09
+
+- 工作台「售后处理」的新待办发到企微群机器人（markdown，同一状态只发一次，超过 5 笔合并成一条）。需配置 `SIWEICHONGSU_AFTERSALE_WECOM_ROBOT_KEY`。
+- 工作台新增「售后处理」：抖店、视频号、快手、小红书、小鹅通、螳螂的待处理售后合成一页，四家平台可在页上同意或拒绝。
+
+> **公开访客请看**：[LaEirt/pk-changelog](https://github.com/LaEirt/pk-changelog)（本节省略同步过去；私有仓仍保留全文供协作者）。  
+> **维护约定（权威）**：`.cursor/rules/agents-doc-router.mdc`（`agents-doc-router.mdc`） §B  
+> 合并/推送**较大功能或工程变更**时，在本节**顶部**追加 `### YYYY-MM-DD` + 1～3 句；**与业务改动同批 commit并 push**，并运行 `python scripts/sync_pk_changelog.py`（或 `--push` / API）同步公开仓。  
+> 琐碎 typo / 纯格式化不必登记。细节仍以 commit / `*_plan.md` 为准。
 
 ### 2026-11-05
 
