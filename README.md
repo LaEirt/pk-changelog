@@ -12,7 +12,8 @@
 
 ### 2026-11-17
 
-- **微信罗盘 · 仅本机 RPA**：工作台「数据接入」页 / 采集代理 exe / WS 下线；日跑改为 `rpa/wechat_compass/dev/run_compass_short_video_local.py`（见 DAILY_RUN（`DAILY_RUN.md`））。
+- **RPA 目录统一**：`rpa/wechat_short_video` · `rpa/douyin_live` · `rpa/douyin_short_video`；`python -u -m rpa.<包>.run_daily`；产物在包内 `files/`（见 `README.md`）。
+- **微信罗盘 · 仅本机 RPA**：工作台「数据接入」页 / 采集代理 exe / WS 下线；日跑见 DAILY_RUN（`DAILY_RUN.md`）。
 - **咨询交付 · 店铺改名防双行**：`update_consult_order` 按订单号幂等入库，避免 `微信-`→`视频号-` 改名后再插第二行；已清理现网 11 组重复单（交付流水迁到保留行）。
 
 ### 2026-11-16
