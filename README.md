@@ -4,16 +4,26 @@
 
 - 私有工程：[`LaEirt/pk`](https://github.com/LaEirt/pk)（需协作权限）
 - 本页同步自私有仓根目录 `README.md` →「更新动态」
-- 同步日：2026-11-17
+- 同步日：2026-11-18
 
 ---
 
 ## 更新动态
 
+### 2026-11-18
+
+- **运维日志 schema**：`web.web_operation_log` 与 `web.celery_task_failure_log` 迁入 `log`（DDL `sql/ddl/log/20_move_web_app_logs.sql`）；`web` 留同名可更新视图，切流期间写入不等待进程全部重启。
+- **RPA 迁入 Django**：`web/Django/rpa/`；微信入库同包 `importer.py`（原 `data_ingest` 已删）；cwd=`web/Django` 跑 `python -u -m rpa.<包>.run_daily`。
+- **跑批日志 schema**：`log.rpa_run_log`（DDL `sql/ddl/log/`）；RunLogger 写库 + `files/logs` 镜像。
+- **合并后清理**：删工作台采集代理表 `api_data.compass_agent_token`、退役 ECS/WS 脚本；去掉「数据接入」侧栏/RBAC/助手路由（业务审计表 `ingest_run`/`ingest_file` 保留）。
+- **微信罗盘短视频入库**：罗盘导出列「短视频名」映射「视频信息」；按月回填 CLI：`scripts/db/backfill_wechat_short_video_info_2026.py`。
+- **微信罗盘按月拉数**：`python -u -m rpa.wechat_short_video.run_monthly --year 2026 --from-month 1 --to-month 9`。
+
 ### 2026-11-17
 
-- **RPA 目录统一**：`rpa/wechat_short_video` · `rpa/douyin_live` · `rpa/douyin_short_video`；`python -u -m rpa.<包>.run_daily`；产物在包内 `files/`（见 `README.md`）。
-- **微信罗盘 · 仅本机 RPA**：工作台「数据接入」页 / 采集代理 exe / WS 下线；日跑见 DAILY_RUN（`DAILY_RUN.md`）。
+- **咨询交付 · 交付超分配份额**：快捷筛选 + 主表「交付超份额」提示（已交付 > 已保存分配次数）；**不**自动重算分配。见 `consult_delivery_plan.md` FLT-11 / AMT-17。
+- **RPA 目录统一**：后迁入 `web/Django/rpa/`（见 2026-11-18）；当时路径为仓库根 `rpa/`。
+- **微信罗盘 · 仅本机 RPA**：工作台「数据接入」页 / 采集代理 exe / WS 下线；现行日跑见 DAILY_RUN（`DAILY_RUN.md`）。
 - **咨询交付 · 店铺改名防双行**：`update_consult_order` 按订单号幂等入库，避免 `微信-`→`视频号-` 改名后再插第二行；已清理现网 11 组重复单（交付流水迁到保留行）。
 
 ### 2026-11-16
