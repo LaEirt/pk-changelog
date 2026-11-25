@@ -4,18 +4,38 @@
 
 - 私有工程：[`LaEirt/pk`](https://github.com/LaEirt/pk)（需协作权限）
 - 本页同步自私有仓根目录 `README.md` →「更新动态」
-- 同步日：2026-11-18
+- 同步日：2026-11-25
 
 ---
 
 ## 更新动态
 
+### 2026-11-23
+
+- **使用教程**：只走 `/workbench/tutorial`，代码在 `pages/tutorial/`。功能页顶栏问号打开对应教程。`/public` 不再转到教程，留给其它功能。
+- **直播填报批量修改**：对话框按完整场次行预览；下面填了的列会立刻显示在上方表格里，留空的列保持原值。
+
+### 2026-11-20
+
+- **工作台深色模式**：查询卡片、表格和说明文字改跟主题色，不再出现浅底上的浅字；警告、成功、危险文字在深色下单独提亮，禁用按钮也能看清。
+
+### 2026-11-19
+
+- **城市心驿站 · 安全与全链路修复**：未登录邀请接口不再接受请求体手机号写留资；导出权限收口到 `store_ops_affiliate_export` 并与工作台按钮对齐；多分组计佣按推广官所属分组重匹配，避免跨组遮蔽；修复 `patch_bind` 缺 `verify_images` 报错与状态/自绑校验；落地页未登录也校验邀请码并展示邀请人。
+- **城市心驿站 · 选品**：添加统计商品从「商品名称与简称」选，可按简称、全名、IP 或商品ID 对上成交。商品ID 只收花名册里有全名、且订单里出现过的编号。
+- **短视频报表拉取与状态门禁**：新增 `log.rpa_run_status`（`is_success boolean`）与 `rpa.wechat_short_video.run_report_pull`（适配周报/上月/本年跨年回刷）；推送任务直接读布尔列，`False` 判失败且不触发 webhook。
+
 ### 2026-11-18
 
+- **分销账号 · 包含查询与批量申请**：姓名/昵称按包含匹配；「一键申请绑定到我」在结果表上，勾选多行后每条各发起一条审批。未绑定公示点「申请绑定」会填入查询并勾上该账号。
+- **歧义订单 · 去分销账号绑定带账号**：暂无运营同事时，跳转带上全域订单「带货人视频号」，分销账号页预填并查询；搜索结果展示该列。名称/简称是商品，不能当账号名。
+- **短视频组推送**：取消日更。每周一 12:00 发上一周明细，每月 1 日 12:00 发上月明细、12:02 发本年明细（1 月、2 月本年至少回看三个月）。文件名带「微信短视频」。IP 用 `日报.get_ip_categories(达人昵称)`。不含直播。
+- **咨询交付 · 人工补挂筛选**：快捷筛选同时认补挂登记；合并后订单类型变成「主订单（有绑定单号）」的 `-S1` 仍能筛出。
+- **工作台补录导入**：文件列表底部吸底「开始导入」；微信短视频支持批量上传入库（`/catchup_import/commit/`），缺达人名可先批量填齐。
 - **运维日志 schema**：`web.web_operation_log` 与 `web.celery_task_failure_log` 迁入 `log`（DDL `sql/ddl/log/20_move_web_app_logs.sql`）；`web` 留同名可更新视图，切流期间写入不等待进程全部重启。
 - **RPA 迁入 Django**：`web/Django/rpa/`；微信入库同包 `importer.py`（原 `data_ingest` 已删）；cwd=`web/Django` 跑 `python -u -m rpa.<包>.run_daily`。
 - **跑批日志 schema**：`log.rpa_run_log`（DDL `sql/ddl/log/`）；RunLogger 写库 + `files/logs` 镜像。
-- **合并后清理**：删工作台采集代理表 `api_data.compass_agent_token`、退役 ECS/WS 脚本；去掉「数据接入」侧栏/RBAC/助手路由（业务审计表 `ingest_run`/`ingest_file` 保留）。
+- **合并后清理**：删工作台采集代理表 `api_data.compass_agent_token`、退役 ECS/WS 脚本；去掉「数据接入」侧栏/RBAC/助手路由。短视频接入审计表随后也已删除。
 - **微信罗盘短视频入库**：罗盘导出列「短视频名」映射「视频信息」；按月回填 CLI：`scripts/db/backfill_wechat_short_video_info_2026.py`。
 - **微信罗盘按月拉数**：`python -u -m rpa.wechat_short_video.run_monthly --year 2026 --from-month 1 --to-month 9`。
 
