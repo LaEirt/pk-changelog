@@ -4,11 +4,18 @@
 
 - 私有工程：[`LaEirt/pk`](https://github.com/LaEirt/pk)（需协作权限）
 - 本页同步自私有仓根目录 `README.md` →「更新动态」
-- 同步日：2026-12-18
+- 同步日：2026-12-21
 
 ---
 
 ## 更新动态
+
+### 2026-12-21
+
+- **使用教程 · 小鹅通权益开通**：同一笔体验课订单，用三幕插画演示课名哪里不同、按简称为什么可能选错课，以及怎样事先指定要开的课。
+- **使用教程 · 订单认领与歧义订单**：各用一笔订单的三幕插画，讲清空归属怎么认领，以及已有归属为什么要等原归属人同意。
+- **使用教程 · 订单结算**：订单归属、分销账号、直播填报也各用三幕插画，讲清订单怎么记到人、账号为什么要等领导同意，以及直播订单为什么要等到早上 9 点。
+- **使用教程 · 咨询交付**：交付咨询师设定、咨询预约、交付互动各用一笔咨询的三幕插画，讲清助理怎么对上、咨询怎么约上并记交付，以及财务按哪张表核算。步骤配上操作截图。数据比对补上放表和比对结果。
 
 ### 2026-12-18
 
@@ -1008,7 +1015,7 @@
 - **规范 · 拉数控制面 R5 落地**：抖店/微信/快手/企微深窗 DLQ；`common.retry`（含 5xx/超时）接入主 HTTP；plan 标已上线。见 `api_pull_control_plane_rollout_plan.md`。
 - **规范 · 拉数控制面 R1–R4 已接入**：微信/抖店/小鹅/快手/小红书/螳螂/微伴/企微主 `run_*` 经 `jobs/common/pull_wrap.run_controlled` 写 `api_data.pull_*`；replay CLI 已扩登记。
 - **规范 · 拉数控制面试点通过并推广**：支付宝为 `api_data.pull_*` + `jobs/common` **参考实现**；全 `JOBS_INGEST_PACKAGES` 波次见同上 plan。
-- **文档 · `.cursor/project` 按域收紧**：`API_CONTRACT_BACKFILL` → `workbench/platform/`；支付宝 SDD → `integration/alipay/`；Flask 完结 plan → `integration/_archive/`；SQL 评估报告 → `sql/eval_reports/`；精简 `INDEX.md`，补 `storefront/README.md`。
+- **文档 · `.cursor/project` 按域收紧**：`API_CONTRACT_BACKFILL` → `workbench/`；支付宝 SDD → `integration/alipay/`；Flask 完结 plan → `integration/_archive/`；SQL 评估报告 → `sql/eval_reports/`；精简 `INDEX.md`，补 `storefront/README.md`。
 - **集成 · 支付宝退款总表键与平台店铺**：`merge_refund_order_total` 售后单号改为 `refund_{商户退款请求号}`（空则流水号）；未入全域时平台/店铺兜底为「银行收款/支付宝」（经营码）或「支付宝/{数据来源}」。
 - **集成 · Flask→Django 迁移标已完结**：推送/OAuth/Token 与内部运营 Web 均归档至 `web/归档/flask/`；根 `flask/` 仅 README；工作台无 Flask 依赖。见 `flask_push_to_django_migration_plan.md`。
 - **数仓 · 赠课退款规则与开通同源**：`refresh_refund_candidate_gift` 改读 `dim_giftcourse_rule`；开通排除权威为 `dim_exclude_course`。见 `xiaoe_delivery_improvement_plan.md`。
